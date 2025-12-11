@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Xeno Accounting - Your Trusted Remote Accounting Partner</title>
+  <meta name="description" content="Accurate bookkeeping, payroll, tax compliance, and automation for your business. Accounting outsourcing Nepal, bookkeeping services." />
+  <meta name="keywords" content="accounting outsourcing Nepal, bookkeeping services, remote accounting, payroll, tax compliance" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+  <style>
+    /* Reset and global */
+    *, *::before, *::after {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background-color: #fff;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    h1,h2,h3,h4,h5,h6 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: #234F1E;
+    }
+    p {
+      margin-bottom: 1rem;
+      color: #555;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    a:hover, a:focus {
+      
+      outline: none;
+    }
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 0 20px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 15px 32px;
+      background-color: #1E88E5;
+      color: #fff;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      position: relative;
+      overflow: hidden;
+      transition: background-color 0.4s ease, box-shadow 0.4s ease, transform 0.3s ease;
+      user-select: none;
+    }
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s;
+      pointer-events: none;
+    }
+    .btn:hover::before {
+      left: 100%;
+    }
+    .btn:hover {
+      background-color: #1565C0;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+      transform: translateY(-3px);
+    }
+    /* Animations */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .fade-in.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .slide-in-left {
+      opacity: 0;
+      transform: translateX(-60px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .slide-in-left.in-view {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .slide-in-right {
+      opacity: 0;
+      transform: translateX(60px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .slide-in-right.in-view {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .pop {
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .pop:hover {
+      transform: scale(1.08);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+    .zoom {
+      transition: transform 0.4s ease;
+    }
+    .zoom:hover {
+      transform: scale(1.1);
+    }
+
+    /* Navigation */
+    nav {
+      background-color: rgba(255,255,255,0.95);
+      padding: 20px 0;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      backdrop-filter: blur(10px);
+      font-family: 'Montserrat', sans-serif;
+      user-select: none;
+    }
+    nav .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    nav .logo {
+      font-size: 28px;
+      font-weight: 700;
+      color: #234F1E;
+      cursor: pointer;
+      transition: color 0.6s ease, text-shadow 0.6s ease;
+      user-select: none;
+    }
+    nav .logo:hover {
+      color: #1E88E5;
+      text-shadow:
+        0 0 10px rgba(30,136,229,0.7),
+        0 0 20px rgba(30,136,229,0.5),
+        0 0 30px rgba(30,136,229,0.4);
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+    nav ul li {
+      position: relative;
+    }
+    nav ul li a {
+      color: #333;
+      font-weight: 500;
+      padding: 8px 0;
+      cursor: pointer;
+      position: relative;
+      display: inline-block;
+      transition: color 0.3s ease;
+    }
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -4px;
+      left: 0;
+      background-color: #0D2B50;
+      transition: width 0.3s ease;
+      border-radius: 2px;
+    }
+    nav ul li a:hover, nav ul li a:focus {
+      color: #1E88E5;
+      outline: none;
+    }
+    nav ul li a:hover::after,
+    nav ul li a:focus::after {
+      width: 100%;
+    }
+
+    /* Sections Common */
+    section {
+      padding: 100px 0;
+      position: relative;
+      scroll-margin-top: 80px;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(to bottom, #FFFFFF, #F5F5F5);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 150px;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://images.unsplash.com/photo-1556761175-b413da4baf72?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center center;
+      background-size: cover;
+      opacity: 0.1;
+      z-index: -1;
+      will-change: transform;
+      animation: parallaxHero 20s ease-in-out infinite alternate;
+    }
+    @keyframes parallaxHero {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(15px); }
+    }
+    .hero .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+    .hero-content {
+      flex: 1 1 480px;
+      max-width: 600px;
+      z-index: 1;
+    }
+    .hero-content h1 {
+      font-size: 3.5rem;
+      color: #234F1E;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      margin-bottom: 20px;
+    }
+    .hero-content p {
+      font-size: 1.25rem;
+      margin-bottom: 40px;
+      color: #555;
+    }
+    .hero-image {
+      flex: 1 1 400px;
+      text-align: center;
+      z-index: 1;
+    }
+    .hero-image img {
+      width: 100%;
+      max-width: 420px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      transition: transform 0.5s ease;
+      cursor: default;
+    }
+    .hero-image img:hover {
+      transform: scale(1.05) rotate(1deg);
+    }
+
+    /* Services */
+    .services {
+      background: linear-gradient(135deg, #F9F9F9 0%, #E0F2F1 100%);
+    }
+    .services .container {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+    .service-card {
+      background: #fff;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      flex: 1 1 280px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.5s ease;
+      cursor: default;
+      user-select: none;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(30,136,229,0.1), transparent);
+      transition: transform 0.6s ease;
+      transform: rotate(45deg) translate(-100%, -100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .service-card:hover::before {
+      transform: rotate(45deg) translate(0, 0);
+    }
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+      z-index: 1;
+    }
+    .service-card i {
+      font-size: 48px;
+      color: #1E88E5;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+    .service-card h3 {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 15px;
+    }
+    .service-card p {
+      position: relative;
+      z-index: 1;
+      color: #444;
+    }
+
+    /* Why Choose Us */
+    .why-choose {
+      background: #23501e;
+      color: #fff;
+      padding: 120px 20px 100px;
+      text-align: center;
+      border-radius: 15px;
+      max-width: 900px;
+      margin: 0 auto 60px;
+      box-shadow: 0 10px 25px rgba(35,79,30,0.8);
+      user-select: none;
+    }
+    .why-choose h2 {
+      font-size: 2.8rem;
+      margin-bottom: 10px;
+      letter-spacing: 1.2px;
+    }
+    /* New additional heading */
+    .why-choose h1 {
+      color: #afe735;
+      margin-bottom: 40px;
+      letter-spacing: 2px;
+      font-weight: 700;
+    }
+    .why-cards {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .why-card {
+      background: #1A3C11;
+      flex: 1 1 250px;
+      padding: 30px 20px;
+      border-radius: 15px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+      color: #B9DE6B;
+      cursor: default;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      position: relative;
+      user-select: none;
+    }
+    .why-card:hover, .why-card:focus-within {
+      transform: scale(1.07);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      outline: none;
+    }
+    .why-card i {
+      font-size: 36px;
+      margin-bottom: 20px;
+      color: #85BB65;
+      user-select: none;
+    }
+    .why-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      color: #D9F99D;
+    }
+    .why-card p {
+      font-size: 1rem;
+      line-height: 1.4;
+      color: #C7E398;
+    }
+
+    /* Testimonials */
+    .testimonials {
+      background: #F5F5F5;
+      padding: 100px 20px 60px;
+      user-select: none;
+    }
+    .testimonials h2 {
+      text-align: center;
+      margin-bottom: 60px;
+      color: #234F1E;
+      font-size: 2.8rem;
+      letter-spacing: 1.1px;
+    }
+    .testimonial-wrap {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .testimonial-card {
+      background: white;
+      padding: 35px 30px;
+      max-width: 320px;
+      border-radius: 15px;
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      cursor: default;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .testimonial-card:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+    .testimonial-card img {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 25px;
+      border: 4px solid #1E88E5;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .testimonial-text {
+      font-style: italic;
+      font-size: 1.1rem;
+      color: #555;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+    .testimonial-author {
+      font-weight: 700;
+      color: #234F1E;
+      font-size: 1rem;
+      user-select: text;
+    }
+    /* Responsive Testimonials */
+    @media(max-width: 950px){
+      .testimonial-wrap {
+        max-width: 650px;
+      }
+      .testimonial-card {
+        max-width: 100%;
+      }
+    }
+    @media(max-width: 480px){
+      .testimonial-wrap {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+
+    /* Who We Serve */
+    .who-we-serve {
+      background: linear-gradient(135deg, #ffffff 0%, #f0f8ff 100%);
+      padding-bottom: 60px;
+    }
+    .who-we-serve h2 {
+      text-align: center;
+      color: #234F1E;
+      margin-bottom: 40px;
+    }
+    .who-we-serve .container {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .sector-card {
+      background: #fff;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      flex: 1 1 220px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      user-select: none;
+    }
+    .sector-card:hover {
+      transform: scale(1.08);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    }
+    .sector-card img {
+      width: 60px;
+      height: 60px;
+      margin-bottom: 20px;
+      object-fit: contain;
+      filter: brightness(0) invert(0.3);
+      transition: filter 0.3s ease;
+      user-select: none;
+    }
+    .sector-card:hover img {
+      filter: brightness(0) invert(0.7);
+    }
+    .sector-card h4 {
+      color: #234F1E;
+      margin-bottom: 10px;
+    }
+
+    /* About Us */
+    .about {
+      background: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+      color: #D9F99D;
+      text-align: center;
+      padding: 100px 20px;
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+    }
+    .about .container {
+      background: rgba(35,79,30,0.9);
+      border-radius: 15px;
+      padding: 40px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .about p {
+      font-weight: 500;
+      line-height: 1.6;
+      max-width: 700px;
+      margin: 0 auto 40px;
+      color: #D9F99D;
+    }
+    .team {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+    .team-member {
+      position: relative;
+      overflow: hidden;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: transform 0.5s ease;
+      max-width: 200px;
+      text-align: center;
+      background: #234F1E;
+      color: #B9DE6B;
+      padding-bottom: 15px;
+      user-select: none;
+    }
+    .team-member:hover {
+      transform: scale(1.05);
+    }
+    .team-member img {
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+      display: block;
+      border-top-left-radius: 15px;
+      border-top-right-radius: 15px;
+      user-select: none;
+    }
+    .team-member:hover img {
+      transform: scale(1.2);
+    }
+    .overlay {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+      color: white;
+      padding: 10px 0;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      font-weight: 600;
+    }
+    .team-member:hover .overlay {
+      opacity: 1;
+    }
+    .team-member h4 {
+      margin-top: 12px;
+      color: #B9DE6B;
+      user-select: text;
+    }
+    .team-member span {
+      font-weight: 400;
+      font-size: 0.9rem;
+      color: #C7E398;
+      user-select: text;
+    }
+
+    /* Software Expertise Carousel */
+    .software {
+      background: linear-gradient(135deg, #FFFFFF 0%, #E8F5E8 100%);
+      padding-bottom: 80px;
+      user-select: none;
+    }
+    .software h2 {
+      text-align: center;
+      color: #234F1E;
+      margin-bottom: 40px;
+    }
+    .software-carousel {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 30px;
+      padding: 40px 20px;
+      -webkit-overflow-scrolling: touch;
+      scroll-padding: 20px;
+    }
+    .software-item {
+      flex: 0 0 180px;
+      text-align: center;
+      scroll-snap-align: start;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.5s ease;
+      border-radius: 15px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+      background: #fff;
+      padding: 20px;
+    }
+    .software-item:hover {
+      transform: scale(1.15);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      z-index: 2;
+    }
+    .software-item img {
+      width: 120px;
+      height: 120px;
+      object-fit: contain;
+      transition: filter 0.5s ease;
+      margin-bottom: 15px;
+    }
+    .software-item:hover img {
+      filter: brightness(1.3);
+    }
+    .popup {
+      position: absolute;
+      bottom: 110%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #FFFFFF;
+      padding: 10px 15px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+      opacity: 0;
+      visibility: hidden;
+      font-size: 0.9rem;
+      width: 160px;
+      text-align: center;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+      pointer-events: none;
+      z-index: 3;
+      user-select: none;
+    }
+    .software-item:hover .popup {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: all;
+    }
+
+    /* Pricing */
+    .pricing {
+      background: #fff;
+      text-align: center;
+      padding-bottom: 80px;
+      user-select: none;
+    }
+    .pricing h2 {
+      color: #234F1E;
+      margin-bottom: 40px;
+    }
+    .pricing-table {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      border-collapse: collapse;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+    .pricing-table th, .pricing-table td {
+      padding: 20px;
+      border: 1px solid #ddd;
+      color: #333;
+      font-weight: 500;
+    }
+    .pricing-table th {
+      background-color: #234F1E;
+      color: #fff;
+    }
+    .pricing-table tbody tr:hover {
+      background-color: #F5F5F5;
+    }
+    .pricing-cta {
+      margin-top: 20px;
+    }
+
+    
+    /* Booking - dynamic calendar */
+    .booking {
+      background: linear-gradient(135deg, #F5F5F5 0%, #E0F2F1 100%);
+      padding-bottom: 90px;
+      text-align: center;
+      user-select: none;
+    }
+    .booking h2 {
+      color: #234F1E;
+      margin-bottom: 30px;
+    }
+    .calendar {
+      max-width: 700px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      padding: 30px 25px 40px;
+      user-select: none;
+    }
+    .calendar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .calendar-header button {
+      background: #1E88E5;
+      border: none;
+      color: #fff;
+      padding: 10px 18px;
+      font-size: 1.25rem;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(30,136,229,0.6);
+      transition: background-color 0.3s ease;
+      user-select: none;
+    }
+    .calendar-header button:disabled {
+      background: #8BB8E8;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    .calendar-header button:hover:not(:disabled) {
+      background-color: #1565C0;
+    }
+    .month-year {
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: #234F1E;
+      user-select: none;
+    }
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 12px;
+      user-select: none;
+    }
+    .calendar-weekday {
+      font-weight: 600;
+      padding: 10px 0;
+      text-align: center;
+      color: #234F1E;
+      background-color: #B9DE6B;
+      border-radius: 8px;
+      user-select: none;
+      box-shadow: 0 0 8px rgba(126,174,47,0.7);
+    }
+    .calendar-day {
+      padding: 16px 0;
+      border-radius: 14px;
+      background: #E9F3AC;
+      color: #234F1E;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: inset 0 2px 4px rgba(173,214,92,0.7);
+      user-select: none;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .calendar-day:hover:not(.disabled):not(.selected) {
+      background-color: #C5E27E;
+      box-shadow: 0 4px 8px rgba(30,136,229,0.3);
+    }
+    .calendar-day.disabled {
+      background-color: #F0F0F0;
+      color: #999;
+      cursor: default;
+      box-shadow: none;
+    }
+    .calendar-day.today {
+      border: 2px solid #1E88E5;
+      font-weight: 700;
+      color: #1565C0;
+    }
+    .calendar-day.selected {
+      background-color: #1E88E5;
+      color: #FFFFFF;
+      box-shadow: 0 6px 15px rgba(30,136,229,0.7);
+    }
+    /* FAQ */
+    .faq {
+      background: #fff;
+      padding-bottom: 80px;
+      max-width: 800px;
+      margin: 0 auto;
+      user-select: none;
+    }
+    .faq h2 {
+      color: #234F1E;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .faq-item {
+      margin-bottom: 15px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+    .faq-question {
+      background: #F5F5F5;
+      padding: 20px;
+      cursor: pointer;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+      transition: background-color 0.3s ease;
+    }
+    .faq-question:hover,
+    .faq-question:focus {
+      background: #E0E0E0;
+      outline: none;
+    }
+    .faq-answer {
+      display: none;
+      padding: 20px;
+      background: #fff;
+      font-weight: 400;
+      line-height: 1.5;
+    }
+    .faq-question .icon {
+      font-size: 1.2rem;
+      transition: transform 0.3s ease;
+      user-select: none;
+    }
+    .faq-question.active .icon {
+      transform: rotate(45deg);
+    }
+
+    /* Contact */
+    .contact {
+      background-color: #234F1E;
+      color: #fff;
+      text-align: center;
+      padding: 100px 20px;
+      user-select: none;
+    }
+    .contact h2 {
+      margin-bottom: 40px;
+      font-size: 2.8rem;
+    }
+    .contact-form {
+      max-width: 600px;
+      margin: auto;
+      user-select: text;
+    }
+    .contact-form input, .contact-form textarea {
+      width: 100%;
+      padding: 15px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      border: none;
+      font-size: 1rem;
+      transition: box-shadow 0.4s ease;
+    }
+    .contact-form input:focus, .contact-form textarea:focus {
+      outline: none;
+      box-shadow: 0 0 10px rgba(30,136,229,0.6);
+    }
+    .contact-form button {
+      width: 100%;
+      padding: 15px;
+      background-color: #1E88E5;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: background-color 0.4s ease, box-shadow 0.4s ease;
+    }
+    .contact-form button:hover {
+      background-color: #1565C0;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+      transform: translateY(-2px);
+    }
+
+
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      nav .container {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+      }
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+      }
+      nav ul li {
+        margin-left: 0;
+      }
+      .hero .container {
+        flex-direction: column;
+      }
+      .hero-content, .hero-image {
+        max-width: 100%;
+        flex: unset;
+      }
+      .services .container,
+      .who-we-serve .container,
+      .team {
+        flex-direction: column;
+        align-items: center;
+      }
+      .service-card, .sector-card, .team-member {
+        max-width: 90vw;
+      }
+      .software-carousel {
+        gap: 15px;
+        padding: 20px 0;
+      }
+      .why-cards {
+        flex-direction: column;
+        gap: 20px;
+      }
+    }
+
+.team-member {
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+  cursor: pointer;
+  max-width: 220px;
+  background: rgba(185, 222, 107, 0.15);
+  box-shadow: 0 8px 20px rgba(185, 222, 107, 0.35);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.team-member img {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border-bottom: 3px solid #B9DE6B;
+  transition: transform 0.4s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.team-member:hover img {
+  transform: scale(1.2);
+  z-index: 1; /* keep image below text */
+}
+
+.team-member h4, 
+.team-member span {
+  position: relative;
+  z-index: 2; /* bring text above image */
+  color: #B9DE6B;
+  user-select: text;
+  margin-top: 15px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.team-member span {
+  color: #D9F99D;
+  font-weight: 500;
+  font-family: 'Inter', sans-serif;
+}
+
+.team-member {
+  background: rgba(185, 222, 107, 0.15);
+  border-radius: 15px;
+  overflow: hidden;
+  max-width: 220px;
+  box-shadow: 0 8px 20px rgba(185, 222, 107, 0.35);
+  cursor: pointer;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+  position: relative; /* for overlay */
+}
+
+.team-member img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-bottom: 3px solid #B9DE6B;
+  transition: transform 0.3s ease;
+  display: block;
+}
+
+.team-member:hover img,
+.team-member:focus-within img {
+  transform: scale(1.07);
+  /* subtle scale */
+}
+
+.team-member:hover,
+.team-member:focus-within {
+  box-shadow: 0 12px 30px rgba(185, 222, 107, 0.6);
+  /* brighter glow */
+  transform: translateY(-5px);
+  /* lift effect */
+  outline: none;
+}
+
+.team-member .overlay {
+  background: rgba(30, 136, 229, 0.85);
+  color: #fff;
+  font-weight: 700;
+  padding: 8px 0;
+  font-size: 1rem;
+  position: absolute;
+  bottom: 65px;
+  width: 100%;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.team-member:hover .overlay,
+.team-member:focus-within .overlay {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <a href="#hero" class="logo" aria-label="Go to homepage" tabindex="0">Xeno Accounting</a>
+    <ul>
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#why-choose">Why Choose Us</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a href="#who-we-serve">Who We Serve</a></li>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#software">Software</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#booking">Book</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section id="hero" class="hero section fade-in">
+  <div class="container">
+    <div class="hero-content">
+      <h1>Your Trusted Remote Accounting Partner</h1>
+      <p>Accurate bookkeeping, payroll, tax compliance, and automation for your business.</p>
+      <a href="#contact" class="btn">Get a Free Consultation</a>
+    </div>
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Woman working on laptop" />
+    </div>
+  </div>
+</section>
+
+<section id="services" class="services section">
+  <div class="container">
+    <div class="service-card slide-in-left">
+      <i class="fas fa-seedling"></i>
+      <h3>Starter Plan</h3>
+      <p>Ideal for small businesses just beginning their journey.</p>
+    </div>
+    <div class="service-card slide-in-right">
+      <i class="fas fa-chart-line"></i>
+      <h3>Growth Plan</h3>
+      <p>Grows with your business needs and offers extra features.</p>
+    </div>
+    <div class="service-card slide-in-left">
+      <i class="fas fa-building"></i>
+      <h3>Enterprise Plan</h3>
+      <p>Complete solution for large enterprises requiring full support.</p>
+    </div>
+  </div>
+</section>
+
+<section id="why-choose" class="why-choose section fade-in" tabindex="0">
+  <h2>Why Choose Xeno Accounting?</h2>
+  <h1>WHY CHOOSE US</h1>
+  <div class="why-cards">
+    <article class="why-card" tabindex="0" aria-label="Cost-Effective">
+      <i class="fas fa-dollar-sign" aria-hidden="true"></i>
+      <h3>Cost-Effective</h3>
+      <p>Save money by outsourcing accounting tasks to experts with the latest automation tools.</p>
+    </article>
+    <article class="why-card" tabindex="0" aria-label="Expert Team">
+      <i class="fas fa-users" aria-hidden="true"></i>
+      <h3>Expert Team</h3>
+      <p>Work with certified professionals dedicated to your accounting and compliance needs.</p>
+    </article>
+    <article class="why-card" tabindex="0" aria-label="Automation & Compliance">
+      <i class="fas fa-robot" aria-hidden="true"></i>
+      <h3>Automation & Compliance</h3>
+      <p>Leverage automated workflows that ensure accuracy and strict adherence to regulations.</p>
+    </article>
+  </div>
+</section>
+
+<section id="testimonials" class="testimonials section fade-in" tabindex="0" aria-label="Client Testimonials">
+  <h2>Client Testimonials</h2>
+  <div class="testimonial-wrap">
+    <div class="testimonial-card">
+      <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Photo of client Sarah L." loading="lazy" />
+      <p class="testimonial-text">"Xeno Accounting streamlined our payroll and tax compliance — a game changer for our business."</p>
+      <div class="testimonial-author">- Sarah L.</div>
+    </div>
+    <div class="testimonial-card">
+      <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Photo of client Mark T." loading="lazy" />
+      <p class="testimonial-text">"Their remote bookkeeping saved us time and money while giving us peace of mind."</p>
+      <div class="testimonial-author">- Mark T.</div>
+    </div>
+    <div class="testimonial-card">
+      <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Photo of client Emily R." loading="lazy" />
+      <p class="testimonial-text">"Professional service and quick responses, highly recommend Xeno!"</p>
+      <div class="testimonial-author">- Emily R.</div>
+    </div>
+  </div>
+</section>
+
+<section id="who-we-serve" class="who-we-serve section fade-in">
+  <h2>Who We Serve</h2>
+  <div class="container">
+    <div class="sector-card pop">
+      <img src="https://cdn-icons-png.flaticon.com/512/1256/1256650.png" alt="Startup Icon" loading="lazy" />
+      <h4>Startups</h4>
+      <p>Helping startups grow with agile financial management.</p>
+    </div>
+    <div class="sector-card pop">
+      <img src="https://cdn-icons-png.flaticon.com/512/2838/2838912.png" alt="E-commerce Icon" loading="lazy" />
+      <h4>E-commerce</h4>
+      <p>Streamlined bookkeeping and tax for online stores.</p>
+    </div>
+    <div class="sector-card pop">
+      <img src="https://cdn-icons-png.flaticon.com/512/2965/2965567.png" alt="Healthcare Icon" loading="lazy" />
+      <h4>Healthcare</h4>
+      <p>Specialized accounting for healthcare providers and clinics.</p>
+    </div>
+    <div class="sector-card pop">
+      <img src="https://cdn-icons-png.flaticon.com/512/2479/2479149.png" alt="NGOs Icon" loading="lazy" />
+      <h4>NGOs</h4>
+      <p>Transparency and compliance for nonprofit organizations.</p>
+    </div>
+    <div class="sector-card pop">
+      <img src="https://cdn-icons-png.flaticon.com/512/1250/1250615.png" alt="Freelancers Icon" loading="lazy" />
+      <h4>Freelancers</h4>
+      <p>Simple, affordable accounting for independent professionals.</p>
+    </div>
+  </div>
+
+
+<section id="about" class="about section fade-in" style="position: relative; overflow: hidden; padding: 120px 20px; background: linear-gradient(135deg, #e6f2d6, #234F1E); color: #f0f9f0;">
+  <div class="container" style="max-width: 900px; margin: auto; text-align: center; position: relative; z-index: 2;">
+    <h2 style="font-size: 2.8rem; font-family: 'Poppins', sans-serif; font-weight: 700; color: #B9DE6B; margin-bottom: 25px; letter-spacing: 1.5px;">
+      About Xeno Accounting
+    </h2>
+    <p style="font-size: 1.2rem; line-height: 1.7; max-width: 700px; margin: 0 auto 50px; color: #E6F2D6; font-weight: 500; font-family: 'Inter', sans-serif;">
+      At Xeno Accounting, we combine cutting-edge automation with dedicated expert professionals to empower your business’s financial health. From tailor-made bookkeeping to compliant tax management, we help you stay ahead with precision and clarity. Join us on the journey to effortless and transparent accounting, designed for your growth.
+    </p>
+
+    <div class="team" style="display: flex; justify-content: center; gap: 40px; flex-wrap: wrap;">
+      <div class="team-member zoom" tabindex="0" style="background: rgba(185, 222, 107, 0.15); border-radius: 15px; overflow: hidden; max-width: 220px; box-shadow: 0 8px 20px rgba(185, 222, 107, 0.35); cursor: pointer; transition: transform 0.4s ease, box-shadow 0.4s ease;">
+        <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Michael Senior" loading="lazy" style="width: 220px; height: 220px; object-fit: cover; border-bottom: 3px solid #B9DE6B; transition: transform 0.4s ease;" />
+        <div class="overlay" style="background: rgba(30, 136, 229, 0.85); color: #fff; font-weight: 700; padding: 8px 0; font-size: 1rem; position: absolute; bottom: 65px; width: 100%; text-align: center; opacity: 0; transition: opacity 0.4s ease;">
+          Chief Accountant
+        </div>
+        <h4 style="margin-top: 15px; color: #B9DE6B; user-select: text; font-family: 'Poppins', sans-serif;">Michael Senior</h4>
+        <span style="font-weight: 500; color: #D9F99D; font-family: 'Inter', sans-serif;">Chief Accountant</span>
+      </div>
+      <div class="team-member zoom" tabindex="0" style="background: rgba(185, 222, 107, 0.15); border-radius: 15px; overflow: hidden; max-width: 220px; box-shadow: 0 8px 20px rgba(185, 222, 107, 0.35); cursor: pointer; transition: transform 0.4s ease, box-shadow 0.4s ease;">
+        <img src="https://randomuser.me/api/portraits/women/59.jpg" alt="Sophia Lee" loading="lazy" style="width: 220px; height: 220px; object-fit: cover; border-bottom: 3px solid #B9DE6B; transition: transform 0.4s ease;" />
+        <div class="overlay" style="background: rgba(30, 136, 229, 0.85); color: #fff; font-weight: 700; padding: 8px 0; font-size: 1rem; position: absolute; bottom: 65px; width: 100%; text-align: center; opacity: 0; transition: opacity 0.4s ease;">
+          Payroll Specialist
+        </div>
+        <h4 style="margin-top: 15px; color: #B9DE6B; user-select: text; font-family: 'Poppins', sans-serif;">Sophia Lee</h4>
+        <span style="font-weight: 500; color: #D9F99D; font-family: 'Inter', sans-serif;">Payroll Specialist</span>
+      </div>
+      <div class="team-member zoom" tabindex="0" style="background: rgba(185, 222, 107, 0.15); border-radius: 15px; overflow: hidden; max-width: 220px; box-shadow: 0 8px 20px rgba(185, 222, 107, 0.35); cursor: pointer; transition: transform 0.4s ease, box-shadow 0.4s ease;">
+        <img src="https://randomuser.me/api/portraits/men/66.jpg" alt="John Smith" loading="lazy" style="width: 220px; height: 220px; object-fit: cover; border-bottom: 3px solid #B9DE6B; transition: transform 0.4s ease;" />
+        <div class="overlay" style="background: rgba(30, 136, 229, 0.85); color: #fff; font-weight: 700; padding: 8px 0; font-size: 1rem; position: absolute; bottom: 65px; width: 100%; text-align: center; opacity: 0; transition: opacity 0.4s ease;">
+          Tax Consultant
+        </div>
+        <h4 style="margin-top: 15px; color: #B9DE6B; user-select: text; font-family: 'Poppins', sans-serif;">John Smith</h4>
+        <span style="font-weight: 500; color: #D9F99D; font-family: 'Inter', sans-serif;">Tax Consultant</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Decorative blurred shapes for background -->
+  <div style="position: absolute; top: -40px; left: 20px; width: 300px; height: 300px; background: #B9DE6B; filter: blur(80px); opacity: 0.4; z-index: 1; border-radius: 50%;"></div>
+  <div style="position: absolute; bottom: -60px; right: 30px; width: 250px; height: 250px; background: #1E88E5; filter: blur(70px); opacity: 0.3; z-index: 1; border-radius: 50%;"></div>
+</section>
+
+
+<section id="software" class="software section fade-in">
+  <h2>Software Expertise</h2>
+  <div class="software-carousel" role="list" aria-label="Software tools carousel">
+    <div class="software-item pop" role="listitem" tabindex="0">
+      <img loading="lazy" src="https://cdn-icons-png.flaticon.com/512/5968/5968672.png" alt="QuickBooks" />
+      <div class="popup" role="tooltip">QuickBooks: Popular for small to mid-size businesses.</div>
+      <h4>QuickBooks</h4>
+    </div>
+    <div class="software-item pop" role="listitem" tabindex="0">
+      <img loading="lazy" src="https://cdn-icons-png.flaticon.com/512/5968/5968342.png" alt="Xero" />
+      <div class="popup" role="tooltip">Xero: Cloud based accounting with automation features.</div>
+      <h4>Xero</h4>
+    </div>
+    <div class="software-item pop" role="listitem" tabindex="0">
+      <img loading="lazy" src="https://cdn-icons-png.flaticon.com/512/5968/5968436.png" alt="Zoho Books" />
+      <div class="popup" role="tooltip">Zoho Books: Integrated financial management solution.</div>
+      <h4>Zoho Books</h4>
+    </div>
+    <div class="software-item pop" role="listitem" tabindex="0">
+      <img loading="lazy" src="https://cdn-icons-png.flaticon.com/512/5968/5968718.png" alt="FreshBooks" />
+      <div class="popup" role="tooltip">FreshBooks: Invoice and accounting tool for freelancers.</div>
+      <h4>FreshBooks</h4>
+    </div>
+    <div class="software-item pop" role="listitem" tabindex="0">
+      <img loading="lazy" src="https://cdn-icons-png.flaticon.com/512/5968/5968549.png" alt="Wave" />
+      <div class="popup" role="tooltip">Wave: Free accounting software for small businesses.</div>
+      <h4>Wave</h4>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="pricing section fade-in">
+  <h2>Pricing Plans</h2>
+  <table class="pricing-table" role="table" aria-label="Pricing plans">
+    <thead>
+      <tr>
+        <th scope="col">Plan</th>
+        <th scope="col">Features</th>
+        <th scope="col">Hourly Rate</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Starter</td>
+        <td>Basic bookkeeping, Tax filing assistance</td>
+        <td>$30/hr</td>
+      </tr>
+      <tr>
+        <td>Growth</td>
+        <td>Includes Starter + Payroll & Automation</td>
+        <td>$50/hr</td>
+      </tr>
+      <tr>
+        <td>Enterprise</td>
+        <td>Full suite plus dedicated consultant</td>
+        <td>$80/hr</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="pricing-cta">
+    <a href="#contact" class="btn">Request a Quote</a>
+  </div>
+</section>
+
+<section id="booking" class="booking section fade-in">
+  <h2>Book a Meeting</h2>
+  <div class="calendar" aria-label="Booking calendar" role="region">
+    <div class="calendar-header" aria-live="polite">
+      <button id="prevMonth" aria-label="Previous month">&#8592;</button>
+      <div class="month-year" id="monthYear">Month Year</div>
+      <button id="nextMonth" aria-label="Next month">&#8594;</button>
+    </div>
+    <div class="calendar-grid" role="grid" aria-labelledby="monthYear">
+      <div class="calendar-weekday">Sun</div>
+      <div class="calendar-weekday">Mon</div>
+      <div class="calendar-weekday">Tue</div>
+      <div class="calendar-weekday">Wed</div>
+      <div class="calendar-weekday">Thu</div>
+      <div class="calendar-weekday">Fri</div>
+      <div class="calendar-weekday">Sat</div>
+      <!-- Dates dynamically inserted here -->
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="faq section">
+  <h2>Frequently Asked Questions</h2>
+
+  <div class="faq-item">
+    <div class="faq-question" tabindex="0" aria-expanded="false" role="button" aria-controls="faq1-answer" id="faq1">
+      Data security measures? <span class="icon" aria-hidden="true">+</span>
+    </div>
+    <div class="faq-answer" id="faq1-answer" role="region" aria-labelledby="faq1">
+      We use industry-leading encryption and privacy policies, plus full GDPR compliance, to keep your data safe.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question" tabindex="0" aria-expanded="false" role="button" aria-controls="faq2-answer" id="faq2">
+      How do you ensure communication? <span class="icon" aria-hidden="true">+</span>
+    </div>
+    <div class="faq-answer" id="faq2-answer" role="region" aria-labelledby="faq2">
+      Dedicated account managers and regular status updates ensure smooth, transparent communication.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question" tabindex="0" aria-expanded="false" role="button" aria-controls="faq3-answer" id="faq3">
+      What are the costs involved? <span class="icon" aria-hidden="true">+</span>
+    </div>
+    <div class="faq-answer" id="faq3-answer" role="region" aria-labelledby="faq3">
+      Transparent pricing plans outlined, with no hidden fees. Customized quotes available on request.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question" tabindex="0" aria-expanded="false" role="button" aria-controls="faq4-answer" id="faq4">
+      How is onboarding handled? <span class="icon" aria-hidden="true">+</span>
+    </div>
+    <div class="faq-answer" id="faq4-answer" role="region" aria-labelledby="faq4">
+      We provide a smooth onboarding process with dedicated support and technology setup guidance.
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-top:20px;">
+    <a href="#contact" class="btn">Talk to Our Experts</a>
+  </div>
+</section>
+
+<section id="contact" class="contact section fade-in">
+  <h2>Contact Xeno Accounting</h2>
+  <form class="contact-form" action="#" method="post" novalidate>
+    <input name="name" type="text" placeholder="Name" required />
+    <input name="email" type="email" placeholder="Email" required />
+    <input name="company" type="text" placeholder="Company Name" />
+    <textarea name="message" rows="5" placeholder="Your message..." required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+
+<footer style="background-color: #1E2E23; color: #B9DE6B; padding: 40px 20px; text-align: center; font-family: 'Montserrat', sans-serif; user-select: none;">
+  <div class="social-icons" style="margin-bottom: 20px;">
+    <a href="#" aria-label="Facebook" style="color: #B9DE6B; margin: 0 15px; font-size: 1.6rem; display: inline-block; transition: color 0.3s ease;">
+      <i class="fab fa-facebook-f"></i>
+    </a>
+    <a href="#" aria-label="Twitter" style="color: #B9DE6B; margin: 0 15px; font-size: 1.6rem; display: inline-block; transition: color 0.3s ease;">
+      <i class="fab fa-twitter"></i>
+    </a>
+    <a href="#" aria-label="LinkedIn" style="color: #B9DE6B; margin: 0 15px; font-size: 1.6rem; display: inline-block; transition: color 0.3s ease;">
+      <i class="fab fa-linkedin-in"></i>
+    </a>
+  </div>
+  <p style="font-size: 0.92rem; font-weight: 500; letter-spacing: 0.5px; opacity: 0.75; user-select: text;">
+    &copy; 2025 Xeno Accounting. All rights reserved.
+  </p>
+</footer>
+
+<style>
+  footer .social-icons a:hover, footer .social-icons a:focus {
+    color: #E6F2D6;
+    outline: none;
+    transform: scale(1.2);
+  }
+
+  footer .social-icons a:focus-visible {
+     outline: 2px solid #B9DE6B;
+     outline-offset: 4px;
+  }
+</style>
+
+
+
+<script>
+  // IntersectionObserver for triggering animations
+  function onEntry(entries) {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('in-view');
+    });
+  }
+  let observer = new IntersectionObserver(onEntry, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right').forEach(el => observer.observe(el));
+
+  // FAQ toggle with keyboard accessibility
+  document.querySelectorAll('.faq-question').forEach(item => {
+    item.addEventListener('click', () => {
+      const isActive = item.classList.toggle('active');
+      const expanded = item.getAttribute('aria-expanded') === 'true';
+      item.setAttribute('aria-expanded', !expanded);
+      const answer = item.nextElementSibling;
+      answer.style.display = isActive ? 'block' : 'none';
+    });
+    item.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        item.click();
+      }
+    });
+
+ // Booking Calendar Logic
+  (function() {
+    const calendarGrid = document.querySelector('.calendar-grid');
+    const monthYearEl = document.getElementById('monthYear');
+    const prevBtn = document.getElementById('prevMonth');
+    const nextBtn = document.getElementById('nextMonth');
+
+    let today = new Date();
+    let currentYear = today.getFullYear();
+    let currentMonth = today.getMonth();
+    let selectedDate = null;
+
+    const monthNames = [ "January", "February", "March", "April", "May", "June",
+      "July", "August", "September", "October", "November", "December" ];
+
+    function isSameDay(d1, d2) {
+      return d1.getFullYear() === d2.getFullYear() &&
+             d1.getMonth() === d2.getMonth() &&
+             d1.getDate() === d2.getDate();
+    }
+
+    function createDayElement(day, isCurrentMonth, isToday, isDisabled) {
+      const div = document.createElement('div');
+      div.classList.add('calendar-day');
+      if (!isCurrentMonth || isDisabled) div.classList.add('disabled');
+      if (isToday) div.classList.add('today');
+      div.textContent = day;
+      div.setAttribute('tabindex', isDisabled ? '-1' : '0');
+      div.setAttribute('role', 'gridcell');
+      return div;
+    }
+
+    function renderCalendar(year, month) {
+      // Clear previous days (remove all except weekday headers)
+      [...calendarGrid.children].forEach(child => {
+        if (!child.classList.contains('calendar-weekday')) calendarGrid.removeChild(child);
+      });
+
+      const firstDay = new Date(year, month, 1);
+      const lastDay = new Date(year, month + 1, 0);
+      const prevLastDay = new Date(year, month, 0);
+
+      // Weekday index of first date (0=Sunday)
+      let startDayIndex = firstDay.getDay();
+
+      // Add previous month’s last days if first day doesn't start on Sunday
+      for (let i = startDayIndex - 1; i >= 0; i--) {
+        let dayNumber = prevLastDay.getDate() - i;
+        let div = createDayElement(dayNumber, false, false, true);
+        calendarGrid.appendChild(div);
+      }
+
+      // Add current month days
+      for (let i = 1; i <= lastDay.getDate(); i++) {
+        let date = new Date(year, month, i);
+        let isToday = isSameDay(date, today);
+        let isDisabled = date < today.setHours(0,0,0,0); // Disable past
+        let div = createDayElement(i, true, isToday, isDisabled);
+        if (!isDisabled) {
+          div.addEventListener('click', () => selectDate(div, date));
+          div.addEventListener('keydown', e => {
+            if(e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              selectDate(div, date);
+            }
+          });
+        }
+        calendarGrid.appendChild(div);
+      }
+
+      // Add next month’s first days to fill grid (if needed)
+      let totalCells = calendarGrid.children.length;
+      let nextDaysCount = (7 - (totalCells % 7)) % 7;
+      for (let i = 1; i <= nextDaysCount; i++) {
+        let div = createDayElement(i, false, false, true);
+        calendarGrid.appendChild(div);
+      }
+
+      monthYearEl.textContent = `${monthNames[month]} ${year}`;
+
+      // Disable prev button if previous month is before today month
+      const prevMonthDate = new Date(year, month - 1, 1);
+      prevBtn.disabled = prevMonthDate < new Date(today.getFullYear(), today.getMonth(), 1);
+
+      // Clear selection on month change
+      clearSelection();
+    }
+
+    function clearSelection() {
+      if (selectedDateEl) selectedDateEl.classList.remove('selected');
+      selectedDate = null;
+      selectedDateEl = null;
+    }
+
+    let selectedDateEl = null;
+    function selectDate(el, date) {
+      if (selectedDateEl) selectedDateEl.classList.remove('selected');
+      el.classList.add('selected');
+      selectedDateEl = el;
+      selectedDate = date;
+      // For demo, alert selected date
+      alert(`You selected ${selectedDate.toDateString()}`);
+    }
+
+    prevBtn.addEventListener('click', () => {
+      if(currentMonth === 0) {
+        currentYear--;
+        currentMonth = 11;
+      } else {
+        currentMonth--;
+      }
+      renderCalendar(currentYear, currentMonth);
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if(currentMonth === 11) {
+        currentYear++;
+        currentMonth = 0;
+      } else {
+        currentMonth++;
+      }
+      renderCalendar(currentYear, currentMonth);
+    });
+
+    // Initial render
+    renderCalendar(currentYear, currentMonth);
+  })();
+
+  });
+</script>
+
+</body>
+</html>

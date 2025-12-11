@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Xeno Accounting - Your Trusted Remote Accounting Partner</title>
+  <meta name="description" content="Accurate bookkeeping, payroll, tax compliance, and automation for your business. Accounting outsourcing Nepal, bookkeeping services." />
+  <meta name="keywords" content="accounting outsourcing Nepal, bookkeeping services, remote accounting, payroll, tax compliance" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+  <style>
+    /* Reset and global */
+    *, *::before, *::after {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background-color: #fff;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    p {
+      margin-bottom: 1rem;
+      color: #555;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    a:hover {
+      color: #1E88E5;
+    }
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 0 20px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 15px 32px;
+      background-color: #1E88E5;
+      color: #fff;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      position: relative;
+      overflow: hidden;
+      transition: background-color 0.4s ease, box-shadow 0.4s ease, transform 0.3s ease;
+    }
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s;
+      pointer-events: none;
+    }
+    .btn:hover::before {
+      left: 100%;
+    }
+    .btn:hover {
+      background-color: #1565C0;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+      transform: translateY(-3px);
+    }
+    /* Animations */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .fade-in.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .slide-in-left {
+      opacity: 0;
+      transform: translateX(-60px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .slide-in-left.in-view {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .slide-in-right {
+      opacity: 0;
+      transform: translateX(60px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .slide-in-right.in-view {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .pop {
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .pop:hover {
+      transform: scale(1.08);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+    .zoom {
+      transition: transform 0.4s ease;
+    }
+    .zoom:hover {
+      transform: scale(1.1);
+    }
+
+    /* Navigation */
+    nav {
+      background-color: rgba(255,255,255,0.95);
+      padding: 20px 0;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      backdrop-filter: blur(10px);
+    }
+    nav .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    nav .logo {
+      font-size: 28px;
+      font-weight: 700;
+      color: #234F1E;
+      font-family: 'Montserrat', sans-serif;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+    }
+    nav ul li {
+      margin-left: 30px;
+    }
+    nav ul li a {
+      color: #333;
+      font-weight: 500;
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+    nav ul li a:hover {
+      color: #1E88E5;
+      transform: translateY(-2px);
+    }
+    /* Sections Common */
+    section {
+      padding: 100px 0;
+      position: relative;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(to bottom, #FFFFFF, #F5F5F5);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 150px;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://images.unsplash.com/photo-1556761175-b413da4baf72?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center center;
+      background-size: cover;
+      opacity: 0.1;
+      z-index: -1;
+    }
+    .hero .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+    .hero-content {
+      flex: 1 1 480px;
+      max-width: 600px;
+      z-index: 1;
+    }
+    .hero-content h1 {
+      font-size: 3.5rem;
+      color: #234F1E;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      margin-bottom: 20px;
+    }
+    .hero-content p {
+      font-size: 1.25rem;
+      margin-bottom: 40px;
+      color: #555;
+    }
+    .hero-image {
+      flex: 1 1 400px;
+      text-align: center;
+      z-index: 1;
+    }
+    .hero-image img {
+      width: 100%;
+      max-width: 420px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      transition: transform 0.5s ease;
+      cursor: default;
+    }
+    .hero-image img:hover {
+      transform: scale(1.05) rotate(1deg);
+    }
+
+    /* Services */
+    .services {
+      background: linear-gradient(135deg, #F9F9F9 0%, #E0F2F1 100%);
+    }
+    .services .container {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+    .service-card {
+      background: #fff;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      flex: 1 1 280px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.5s ease;
+      cursor: default;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(30,136,229,0.1), transparent);
+      transition: transform 0.6s ease;
+      transform: rotate(45deg) translate(-100%, -100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .service-card:hover::before {
+      transform: rotate(45deg) translate(0, 0);
+    }
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+      z-index: 1;
+    }
+    .service-card i {
+      font-size: 48px;
+      color: #1E88E5;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+    .service-card h3 {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 15px;
+    }
+    .service-card p {
+      position: relative;
+      z-index: 1;
+      color: #444;
+    }
+
+    /* Why Choose Xeno */
+    .why-choose {
+      background: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center center;
+      background-size: cover;
+      color: #fff;
+      text-align: center;
+      padding: 120px 20px;
+      position: relative;
+    }
+    .why-choose .overlay {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(35,79,30,0.85);
+      border-radius: 15px;
+      z-index: 0;
+    }
+    .why-choose .container {
+      position: relative;
+      max-width: 700px;
+      margin: 0 auto;
+      z-index: 1;
+    }
+    .why-choose h2 {
+      margin-bottom: 20px;
+    }
+    .why-choose p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+    }
+    .why-choose a {
+      font-weight: 600;
+      color: #1E88E5;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.3s ease;
+    }
+    .why-choose a:hover {
+      border-color: #1E88E5;
+    }
+
+    /* Testimonials */
+    .testimonials {
+      background: #F5F5F5;
+      padding-bottom: 60px;
+    }
+    .testimonials h2 {
+      text-align: center;
+      margin-bottom: 40px;
+      color: #234F1E;
+    }
+    .testimonial-carousel {
+      max-width: 900px;
+      margin: 0 auto;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      scroll-behavior: smooth;
+    }
+    .testimonial-item {
+      min-width: 100%;
+      padding: 40px 20px;
+      box-sizing: border-box;
+      text-align: center;
+      color: #444;
+      font-style: italic;
+    }
+    .testimonial-item img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 20px;
+      border: 3px solid #1E88E5;
+    }
+    /* Carousel navigation - optional */
+    /* Can add JS carousel controls if desired */
+
+    /* Who We Serve */
+    .who-we-serve {
+      background: linear-gradient(135deg, #ffffff 0%, #f0f8ff 100%);
+      padding-bottom: 60px;
+    }
+    .who-we-serve .container {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .sector-card {
+      background: #fff;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      flex: 1 1 220px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .sector-card:hover {
+      transform: scale(1.08);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    }
+    .sector-card img {
+      width: 60px;
+      height: 60px;
+      margin-bottom: 20px;
+      object-fit: contain;
+      filter: brightness(0) invert(0.3);
+      transition: filter 0.3s ease;
+    }
+    .sector-card:hover img {
+      filter: brightness(0) invert(0.7);
+    }
+    .sector-card h4 {
+      color: #234F1E;
+      margin-bottom: 10px;
+    }
+
+    /* About Us */
+    .about {
+      background: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+      color: #fff;
+      text-align: center;
+      padding: 100px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .about .container {
+      background: rgba(35,79,30,0.9);
+      border-radius: 15px;
+      padding: 40px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .about p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto 40px;
+    }
+    .team {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+    .team-member {
+      position: relative;
+      overflow: hidden;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: transform 0.5s ease;
+      max-width: 200px;
+      text-align: center;
+      background: #234F1E;
+      color: #fff;
+      padding-bottom: 15px;
+    }
+    .team-member:hover {
+      transform: scale(1.05);
+    }
+    .team-member img {
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+      display: block;
+      border-top-left-radius: 15px;
+      border-top-right-radius: 15px;
+    }
+    .team-member:hover img {
+      transform: scale(1.2);
+    }
+    .overlay {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+      color: white;
+      padding: 10px 0;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      font-weight: 600;
+    }
+    .team-member:hover .overlay {
+      opacity: 1;
+    }
+    .team-member h4 {
+      margin-top: 12px;
+    }
+    .team-member span {
+      font-weight: 400;
+      font-size: 0.9rem;
+      color: #BFCBCD;
+    }
+
+    /* Software Expertise Carousel */
+    .software {
+      background: linear-gradient(135deg, #FFFFFF 0%, #E8F5E8 100%);
+      padding-bottom: 80px;
+    }
+    .software-carousel {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 30px;
+      padding: 40px 0;
+      -webkit-overflow-scrolling: touch;
+    }
+    .software-item {
+      flex: 0 0 180px;
+      text-align: center;
+      scroll-snap-align: start;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.5s ease;
+      border-radius: 15px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+      background: #fff;
+      padding: 20px;
+    }
+    .software-item:hover {
+      transform: scale(1.15);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      z-index: 2;
+    }
+    .software-item img {
+      width: 120px;
+      height: 120px;
+      object-fit: contain;
+      transition: filter 0.5s ease;
+      margin-bottom: 15px;
+    }
+    .software-item:hover img {
+      filter: brightness(1.3);
+    }
+    .popup {
+      position: absolute;
+      bottom: 110%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #FFFFFF;
+      padding: 10px 15px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+      opacity: 0;
+      visibility: hidden;
+      font-size: 0.9rem;
+      width: 160px;
+      text-align: center;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .software-item:hover .popup {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: all;
+    }
+
+    /* Pricing */
+    .pricing {
+      background: #fff;
+      text-align: center;
+      padding-bottom: 80px;
+    }
+    .pricing h2 {
+      color: #234F1E;
+      margin-bottom: 40px;
+    }
+    .pricing-table {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      border-collapse: collapse;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+    .pricing-table th, .pricing-table td {
+      padding: 20px;
+      border: 1px solid #ddd;
+      color: #333;
+      font-weight: 500;
+    }
+    .pricing-table th {
+      background-color: #234F1E;
+      color: #fff;
+    }
+    .pricing-table tbody tr:hover {
+      background-color: #F5F5F5;
+    }
+    .pricing-cta {
+      margin-top: 20px;
+    }
+
+    /* Booking Calendar */
+    .booking {
+      background: linear-gradient(135deg, #F5F5F5 0%, #E0F2F1 100%);
+      padding-bottom: 80px;
+      text-align: center;
+    }
+    .booking h2 {
+      color: #234F1E;
+    }
+    .calendar {
+      max-width: 700px;
+      margin: 30px auto 0 auto;
+    }
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .calendar-day {
+      padding: 15px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      cursor: pointer;
+      user-select: none;
+      background-color: #fff;
+      transition: background-color 0.4s ease, transform 0.3s ease;
+    }
+    .calendar-day.available:hover {
+      background-color: #E3F2FD;
+      transform: scale(1.05);
+    }
+    .calendar-day.booked {
+      background-color: #F5F5F5;
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+    /* Weekdays Header */
+    .calendar-weekday {
+      font-weight: 700;
+      background-color: #234F1E;
+      color: white;
+      padding: 15px 0;
+      border-radius: 8px;
+    }
+
+    /* FAQ */
+    .faq {
+      background: #fff;
+      padding-bottom: 80px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .faq h2 {
+      color: #234F1E;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .faq-item {
+      margin-bottom: 15px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+    .faq-question {
+      background: #F5F5F5;
+      padding: 20px;
+      cursor: pointer;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+      transition: background-color 0.3s ease;
+    }
+    .faq-question:hover {
+      background: #E0E0E0;
+    }
+    .faq-answer {
+      display: none;
+      padding: 20px;
+      background: #fff;
+      font-weight: 400;
+      line-height: 1.5;
+    }
+    .faq-question .icon {
+      font-size: 1.2rem;
+      transition: transform 0.3s ease;
+    }
+    .faq-question.active .icon {
+      transform: rotate(45deg);
+    }
+
+    /* Contact */
+    .contact {
+      background-color: #234F1E;
+      color: #fff;
+      text-align: center;
+      padding: 100px 20px;
+    }
+    .contact h2 {
+      margin-bottom: 40px;
+      font-size: 2.8rem;
+    }
+    .contact-form {
+      max-width: 600px;
+      margin: auto;
+    }
+    .contact-form input, .contact-form textarea {
+      width: 100%;
+      padding: 15px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      border: none;
+      font-size: 1rem;
+      transition: box-shadow 0.4s ease;
+    }
+    .contact-form input:focus, .contact-form textarea:focus {
+      outline: none;
+      box-shadow: 0 0 10px rgba(30,136,229,0.6);
+    }
+    .contact-form button {
+      width: 100%;
+      padding: 15px;
+      background-color: #1E88E5;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: background-color 0.4s ease, box-shadow 0.4s ease;
+    }
+    .contact-form button:hover {
+      background-color: #1565C0;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+      transform: translateY(-2px);
+    }
+    /* Footer */
+    footer {
+      background-color: #234F1E;
+      color: #fff;
+      text-align: center;
+      padding: 40px 20px;
+      font-size: 0.9rem;
+    }
+    footer .social-icons {
+      margin-bottom: 20px;
+    }
+    footer .social-icons a {
+      color: #fff;
+      margin: 0 10px;
+      font-size: 1.5rem;
+      transition: color 0.3s ease;
+    }
+    footer .social-icons a:hover {
+      color: #1E88E5;
+    }
+    footer p {
+      margin-top: 10px;
+    }
+    /* Responsive */
+    @media (max-width: 768px) {
+      nav .container {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+      }
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      nav ul li {
+        margin-left: 15px;
+      }
+      .hero .container {
+        flex-direction: column;
+      }
+      .hero-content, .hero-image {
+        max-width: 100%;
+        flex: unset;
+      }
+      .services .container,
+      .who-we-serve .container,
+      .team {
+        flex-direction: column;
+        align-items: center;
+      }
+      .service-card, .sector-card, .team-member {
+        max-width: 90vw;
+      }
+      .software-carousel {
+        gap: 15px;
+        padding: 20px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <div class="logo">Xeno Accounting</div>
+    <ul>
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#why-choose">Why Choose Us</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a href="#who-we-serve">Who We Serve</a></li>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#software">Software</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#booking">Book</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section id="hero" class="hero section fade-in">
+  <div class="container">
+    <div class="hero-content">
+      <h1>Your Trusted Remote Accounting Partner</h1>
+      <p>Accurate bookkeeping, payroll, tax compliance, and automation for your business.</p>
+      <a href="#contact" class="btn">Get a Free Consultation</a>
+    </div>
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Woman working on laptop" />
+    </div>
+  </div>
+</section>
+
+<section id="services" class="services section">
+  <div class="container">
+    <div class="service-card slide-in-left">
+      <i class="fas fa-seedling"></i>
+      <h3>Starter Plan</h3>
+      <p>Ideal for small businesses just beginning their journey.</p>
+    </div>
+    <div class="service-card slide-in-right">
+      <i class="fas fa-chart-line"></i>
+      <h3>Growth Plan</h3>
+      <p>Grows with your business needs and offers extra features.</p>
+    </div>
+    <div class="service-card slide-in-left">
+      <i class="fas fa-building"></i>
+      <h3>Enterprise Plan</h3>
+      <p>Complete solution for large enterprises requiring full support.</p>
+    </div>
+  </div>
+</section>
+
+<section id="why-choose" class="why-choose section">
+  <div class="overlay"></div>
+  <div class="container fade-in">
+    <h2>Why Choose Xeno Accounting?</h2>
+    <p>We provide cost-effective, automated, and expert outsourcing solutions tailored for your business compliance and growth.</p>
+    <a href="#about">Learn More</a>
+  </div>
+</section>
+
+<section id="testimonials" class="testimonials section fade-in">
+  <h2>Client Testimonials</h2>
+  <div class="testimonial-carousel">
+    <div class="testimonial-item">
+      <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Client 1" loading="lazy" />
+      <p>"Xeno Accounting streamlined our payroll and tax compliance — a game changer for our business."</p>
+      <strong>- Sarah L.</strong>
+    </div>
+    <div class="testimonial-item">
+      <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Client 2" loading="lazy" />
+      <p>"Their remote bookkeeping saved us time and money while giving us peace of mind."</p>
+      <strong>- Mark T.</strong>
+    </div>
+    <div class="testimonial-item">
+      <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Client 3" loading="lazy" />
+      <p>"Professional service and quick responses, highly recommend Xeno!"</p>
+      <strong>- Emily R.</strong>
+    </div>
+  </div>
+</section>
+
+<section id="who-we-serve" class="who-we-serve section fade-in">
+  <h2>Who We Serve</h2>
+  <div class="container">
+    <div class="sector-card pop">
+      <img src="https://cdn-icons-png.flaticon.com/512/1256/1256650.png" alt="Startup Icon" loading="lazy" />
+      <h4>Startups</h4>
+      <p>Helping startups grow with agile financial management.</p>
+    </div>
+    <div class="sector-card pop">
+      <img src="https://cdn-icons-png.flaticon.com/512/2838/2838912.png" alt="E-commerce Icon" loading="lazy" />
+      <h4>E-commerce</h4>
+      <p>Streamlined bookkeeping and tax for online stores.</p>
+    </div>
+    <div class="sector-card pop">
+      <img src="https://cdn-icons-png.flaticon.com/512/2965/2965567.png" alt="Healthcare Icon" loading="lazy" />
+      <h4>Healthcare</h4>
+      <p>Specialized accounting for healthcare providers and clinics.</p>
+    </div>
+    <div class="sector-card pop">
+      <img src="https://cdn-icons-png.flaticon.com/512/2479/2479149.png" alt="NGOs Icon" loading="lazy" />
+      <h4>NGOs</h4>
+      <p>Transparency and compliance for nonprofit organizations.</p>
+    </div>
+    <div class="sector-card pop">
+      <img src="https://cdn-icons-png.flaticon.com/512/1250/1250615.png" alt="Freelancers Icon" loading="lazy" />
+      <h4>Freelancers</h4>
+      <p>Simple, affordable accounting for independent professionals.</p>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="about section fade-in">
+  <div class="container">
+    <h2>About Xeno Accounting</h2>
+    <p>Founded with a mission to empower businesses through expert accounting outsourcing, we combine automation and skilled professionals to ensure compliance and accurate bookkeeping tailored to your needs.</p>
+    <div class="team">
+      <div class="team-member zoom">
+        <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Michael Senior" loading="lazy" />
+        <div class="overlay">Chief Accountant</div>
+        <h4>Michael Senior</h4>
+        
+      </div>
+      <div class="team-member zoom">
+        <img src="https://randomuser.me/api/portraits/women/59.jpg" alt="Sophia Lee" loading="lazy" />
+        <div class="overlay">Payroll Specialist</div>
+        <h4>Sophia Lee</h4>
+        
+      </div>
+      <div class="team-member zoom">
+        <img src="https://randomuser.me/api/portraits/men/66.jpg" alt="John Smith" loading="lazy" />
+        <div class="overlay">Tax Consultant</div>
+        <h4>John Smith</h4>
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="software" class="software section fade-in">
+  <h2>Software Expertise</h2>
+  <div class="software-carousel">
+    <div class="software-item pop">
+      <img loading="lazy" src="https://cdn-icons-png.flaticon.com/512/5968/5968672.png" alt="QuickBooks" />
+      <div class="popup">QuickBooks: Popular for small to mid-size businesses.</div>
+      <h4>QuickBooks</h4>
+    </div>
+    <div class="software-item pop">
+      <img loading="lazy" src="https://cdn-icons-png.flaticon.com/512/5968/5968342.png" alt="Xero" />
+      <div class="popup">Xero: Cloud based accounting with automation features.</div>
+      <h4>Xero</h4>
+    </div>
+    <div class="software-item pop">
+      <img loading="lazy" src="https://cdn-icons-png.flaticon.com/512/5968/5968436.png" alt="Zoho Books" />
+      <div class="popup">Zoho Books: Integrated financial management solution.</div>
+      <h4>Zoho Books</h4>
+    </div>
+    <div class="software-item pop">
+      <img loading="lazy" src="https://cdn-icons-png.flaticon.com/512/5968/5968718.png" alt="FreshBooks" />
+      <div class="popup">FreshBooks: Invoice and accounting tool for freelancers.</div>
+      <h4>FreshBooks</h4>
+    </div>
+    <div class="software-item pop">
+      <img loading="lazy" src="https://cdn-icons-png.flaticon.com/512/5968/5968549.png" alt="Wave" />
+      <div class="popup">Wave: Free accounting software for small businesses.</div>
+      <h4>Wave</h4>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="pricing section fade-in">
+  <h2>Pricing Plans</h2>
+  <table class="pricing-table">
+    <thead>
+      <tr>
+        <th>Plan</th>
+        <th>Features</th>
+        <th>Hourly Rate</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Starter</td>
+        <td>Basic bookkeeping, Tax filing assistance</td>
+        <td>$30/hr</td>
+      </tr>
+      <tr>
+        <td>Growth</td>
+        <td>Includes Starter + Payroll & Automation</td>
+        <td>$50/hr</td>
+      </tr>
+      <tr>
+        <td>Enterprise</td>
+        <td>Full suite plus dedicated consultant</td>
+        <td>$80/hr</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="pricing-cta">
+    <a href="#contact" class="btn">Request a Quote</a>
+  </div>
+</section>
+
+<section id="booking" class="booking section fade-in">
+  <h2>Book a Meeting</h2>
+  <div class="calendar" aria-label="Booking calendar">
+    <div class="calendar-grid" aria-hidden="true">
+      <div class="calendar-weekday">Sun</div>
+      <div class="calendar-weekday">Mon</div>
+      <div class="calendar-weekday">Tue</div>
+      <div class="calendar-weekday">Wed</div>
+      <div class="calendar-weekday">Thu</div>
+      <div class="calendar-weekday">Fri</div>
+      <div class="calendar-weekday">Sat</div>
+
+      <!-- Example for one week -->
+      <div class="calendar-day booked" aria-disabled="true">1</div>
+      <div class="calendar-day available" tabindex="0">2</div>
+      <div class="calendar-day available" tabindex="0">3</div>
+      <div class="calendar-day booked" aria-disabled="true">4</div>
+      <div class="calendar-day available" tabindex="0">5</div>
+      <div class="calendar-day booked" aria-disabled="true">6</div>
+      <div class="calendar-day available" tabindex="0">7</div>
+      <!-- Add more days as needed -->
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="faq section">
+  <h2>Frequently Asked Questions</h2>
+
+  <div class="faq-item">
+    <div class="faq-question">
+      Data security measures?
+      <span class="icon">+</span>
+    </div>
+    <div class="faq-answer">
+      We use industry-leading encryption and privacy policies, plus full GDPR compliance, to keep your data safe.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">
+      How do you ensure communication?
+      <span class="icon">+</span>
+    </div>
+    <div class="faq-answer">
+      Dedicated account managers and regular status updates ensure smooth, transparent communication.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">
+      What are the costs involved?
+      <span class="icon">+</span>
+    </div>
+    <div class="faq-answer">
+      Transparent pricing plans outlined, with no hidden fees. Customized quotes available on request.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">
+      How is onboarding handled?
+      <span class="icon">+</span>
+    </div>
+    <div class="faq-answer">
+      We provide a smooth onboarding process with dedicated support and technology setup guidance.
+    </div>
+  </div>
+
+  <div class="pricing-cta" style="text-align:center; margin-top:20px;">
+    <a href="#contact" class="btn">Talk to Our Experts</a>
+  </div>
+</section>
+
+<section id="contact" class="contact section fade-in">
+  <h2>Contact Xeno Accounting</h2>
+  <form class="contact-form" action="#" method="post" novalidate>
+    <input name="name" type="text" placeholder="Name" required />
+    <input name="email" type="email" placeholder="Email" required />
+    <input name="company" type="text" placeholder="Company Name" />
+    <textarea name="message" rows="5" placeholder="Your message..." required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+<footer>
+  <div class="social-icons">
+    <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+  </div>
+  <p>&copy; 2025 Xeno Accounting. All rights reserved.</p>
+</footer>
+
+<script>
+  // IntersectionObserver for triggering animations
+  function onEntry(entries) {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+      }
+    });
+  }
+  let options = { threshold: 0.1 };
+  let observer = new IntersectionObserver(onEntry, options);
+  document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right').forEach(el => {
+    observer.observe(el);
+  });
+
+  // FAQ toggle
+  document.querySelectorAll('.faq-question').forEach(item => {
+    item.addEventListener('click', () => {
+      const active = item.classList.toggle('active');
+      const answer = item.nextElementSibling;
+      if (active) {
+        answer.style.display = 'block';
+      } else {
+        answer.style.display = 'none';
+      }
+    });
+  });
+
+  // Basic testimonial carousel (auto-slide)
+  const carousel = document.querySelector('.testimonial-carousel');
+  if(carousel) {
+    let index = 0;
+    const total = carousel.children.length;
+    setInterval(() => {
+      index = (index + 1) % total;
+      carousel.style.transform = `translateX(-${index * 100}%)`;
+    }, 6000);
+  }
+</script>
+
+</body>
+</html>
